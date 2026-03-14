@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Smart Campus Energy Optimization System</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#eef2f7;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:240px;
+height:100vh;
+background:#1f2d3d;
+color:white;
+position:fixed;
+padding-top:20px;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar button{
+width:100%;
+padding:15px;
+border:none;
+background:none;
+color:white;
+text-align:left;
+cursor:pointer;
+font-size:16px;
+}
+
+.sidebar button:hover{
+background:#34495e;
+}
+
+/* MAIN AREA */
+
+.main{
+margin-left:240px;
+padding:20px;
+}
+
+header{
+background:#2c3e50;
+color:white;
+padding:15px;
+border-radius:8px;
+}
+
+/* CARDS */
+
+.cards{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.card{
+flex:1;
+min-width:200px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 3px 8px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+/* SECTIONS */
+
+.section{
+display:none;
+margin-top:20px;
+}
+
+.active{
+display:block;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+margin-top:20px;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#34495e;
+color:white;
+}
+
+/* ALERTS */
+
+.alert{
+background:#ffe6e6;
+padding:12px;
+margin-top:10px;
+border-left:5px solid red;
+border-radius:5px;
+}
+
+/* SETTINGS */
+
+.setting{
+margin-top:15px;
+font-size:18px;
+}
+
+.setting input{
+margin-left:10px;
+transform:scale(1.3);
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Campus Energy</h2>
+
+<button onclick="showSection('dashboard')">Dashboard</button>
+
+<button onclick="showSection('analytics')">Energy Analytics</button>
+
+<button onclick="showSection('blocks')">Academic Blocks</button>
+
+<button onclick="showSection('hostels')">Hostels</button>
+
+<button onclick="showSection('prediction')">Energy Prediction</button>
+
+<button onclick="showSection('alerts')">Alerts</button>
+
+<button onclick="showSection('settings')">System Settings</button>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+<header>
+
+<h1>Smart Campus Energy Optimization System</h1>
+
+<p>Energy Monitoring Dashboard</p>
+
+</header>
+
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="section active">
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Campus Energy</h3>
+<h2>5400 kWh</h2>
+</div>
+
+<div class="card">
+<h3>Academic Blocks</h3>
+<h2>6</h2>
+</div>
+
+<div class="card">
+<h3>Hostels</h3>
+<h2>18</h2>
+</div>
+
+<div class="card">
+<h3>Predicted Tomorrow</h3>
+<h2>5650 kWh</h2>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ANALYTICS -->
+
+<div id="analytics" class="section">
+
+<h2>Weekly Energy Consumption</h2>
+
+<canvas id="energyChart"></canvas>
+
+</div>
+
+
+<!-- BLOCKS -->
+
+<div id="blocks" class="section">
+
+<h2>Academic Block Energy Data</h2>
+
+<table>
+
+<tr>
+<th>Block</th>
+<th>Energy Usage (kWh)</th>
+<th>Status</th>
+</tr>
+
+<tr><td>A Block</td><td>420</td><td>Normal</td></tr>
+<tr><td>B Block</td><td>380</td><td>Normal</td></tr>
+<tr><td>N Block</td><td>410</td><td>Normal</td></tr>
+<tr><td>K Block</td><td>360</td><td>Normal</td></tr>
+<tr><td>P Block</td><td>395</td><td>Normal</td></tr>
+<tr><td>M Block</td><td>350</td><td>Normal</td></tr>
+
+<tr><td>Gobbles Cafeteria</td><td>280</td><td>Normal</td></tr>
+
+<tr><td>Playgrounds</td><td>120</td><td>Low</td></tr>
+
+<tr><td>Security Rooms</td><td>95</td><td>Low</td></tr>
+
+</table>
+
+</div>
+
+
+<!-- HOSTELS -->
+
+<div id="hostels" class="section">
+
+<h2>Hostel Energy Monitoring</h2>
+
+<table>
+
+<tr>
+<th>Hostel</th>
+<th>Energy Usage</th>
+<th>Status</th>
+</tr>
+
+<tr><td>D1 Girls Hostel</td><td>240</td><td>Normal</td></tr>
+<tr><td>D2 Girls Hostel</td><td>235</td><td>Normal</td></tr>
+<tr><td>D3 Girls Hostel</td><td>245</td><td>Normal</td></tr>
+<tr><td>D4 Girls Hostel</td><td>260</td><td>Normal</td></tr>
+<tr><td>D5 Girls Hostel</td><td>250</td><td>Normal</td></tr>
+<tr><td>D6 Girls Hostel</td><td>255</td><td>Normal</td></tr>
+
+<tr><td>C1 Boys Hostel</td><td>270</td><td>Normal</td></tr>
+<tr><td>C2 Boys Hostel</td><td>265</td><td>Normal</td></tr>
+<tr><td>C3 Boys Hostel</td><td>260</td><td>Normal</td></tr>
+<tr><td>C4 Boys Hostel</td><td>275</td><td>Normal</td></tr>
+<tr><td>C5 Boys Hostel</td><td>280</td><td>Normal</td></tr>
+<tr><td>C6 Boys Hostel</td><td>290</td><td>High Usage</td></tr>
+<tr><td>C7 Boys Hostel</td><td>285</td><td>Normal</td></tr>
+<tr><td>C8 Boys Hostel</td><td>295</td><td>Normal</td></tr>
+<tr><td>C9 Boys Hostel</td><td>300</td><td>High Usage</td></tr>
+<tr><td>C10 Boys Hostel</td><td>270</td><td>Normal</td></tr>
+<tr><td>C11 Boys Hostel</td><td>260</td><td>Normal</td></tr>
+<tr><td>C12 Boys Hostel</td><td>275</td><td>Normal</td></tr>
+
+</table>
+
+</div>
+
+
+<!-- PREDICTION -->
+
+<div id="prediction" class="section">
+
+<h2>Energy Prediction System</h2>
+
+<div class="card">
+
+<h3>Predicted Energy Consumption Tomorrow</h3>
+
+<h1>5650 kWh</h1>
+
+<p>Prediction generated using historical campus data and AI analysis.</p>
+
+</div>
+
+</div>
+
+
+<!-- ALERTS -->
+
+<div id="alerts" class="section">
+
+<h2>Energy Alerts</h2>
+
+<div class="alert">
+High energy usage detected in C6 Boys Hostel.
+</div>
+
+<div class="alert">
+High energy usage detected in C9 Boys Hostel.
+</div>
+
+<div class="alert">
+Energy demand expected to increase tomorrow.
+</div>
+
+</div>
+
+
+<!-- SETTINGS -->
+
+<div id="settings" class="section">
+
+<h2>System Controls</h2>
+
+<div class="setting">
+Smart Energy Monitoring
+<input type="checkbox" checked>
+</div>
+
+<div class="setting">
+AI Prediction Engine
+<input type="checkbox" checked>
+</div>
+
+<div class="setting">
+Automatic Alerts
+<input type="checkbox" checked>
+</div>
+
+<div class="setting">
+Night Power Saving Mode
+<input type="checkbox">
+</div>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+function showSection(id){
+
+document.querySelectorAll(".section").forEach(sec=>{
+sec.classList.remove("active")
+})
+
+document.getElementById(id).classList.add("active")
+
+}
+
+const ctx=document.getElementById("energyChart")
+
+new Chart(ctx,{
+type:"line",
+data:{
+labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+datasets:[{
+label:"Campus Energy Usage (kWh)",
+data:[5100,5300,5200,5450,5400,5350,5500],
+borderColor:"blue",
+fill:false
+}]
+}
+})
+
+</script>
+
+
+</body>
+
+</html>
